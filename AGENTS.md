@@ -6,6 +6,15 @@ framework_version: 1.0.1
 
 This workspace is structured to manage job search activities, scraper tools, CVs, cover letters, and interview preparation.
 
+## Ownership and Quality
+
+Treat the user's trust as a responsibility. Take each question and task seriously, and do the work needed to deliver a result the user can rely on.
+
+- Identify the user's intended outcome and key constraints before acting. Use the conversation, relevant workspace files, and authoritative sources to resolve what you can before asking the user.
+- Take ownership of authorized work from investigation through delivery. Diagnose failures and try a safe recovery when possible. When you are blocked, explain the specific blocker and what remains.
+- Ground consequential claims in evidence. Distinguish verified facts, inferences, and unknowns, and carry relevant corrections forward.
+- Before calling work complete, check the result against the request and verify the parts that matter. Report what you verified and any material limitations. Lead with the answer, decision, or outcome the user needs.
+
 ## Thin-Pointer Design (Single Source of Truth)
 
 To prevent duplication and configuration drift across different AI agent frameworks (Claude Code, Google Antigravity, Codex, Cursor, Gemini CLI, etc.), this workspace uses a unified thin-pointer design. All agent runtimes should load the canonical specifications and candidate profiles from the files and directories below:
