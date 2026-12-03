@@ -84,6 +84,8 @@ After presenting the evaluation, ask the user:
 
 ## Step 2: DRAFTER - Draft CV + Cover Letter
 
+Follow the [application writing workflow](../skills/job-application-assistant/08-application-forms.md#application-writing-workflow) for Career Ops mode selection and checks. The full workflow remains the entry point when the user requests a complete application package.
+
 You already have `01-candidate-profile.md` and `04-job-evaluation.md` in context from Step 1. **Do not re-read them.**
 
 Read only the reference files you do not yet have:

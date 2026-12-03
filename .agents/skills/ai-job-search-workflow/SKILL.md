@@ -16,6 +16,7 @@ Read the selected canonical file completely before acting, then read only the fi
 | Set up or update the profile | `.claude/commands/setup.md` |
 | Evaluate one posting only | Step 1 of `.claude/skills/job-application-assistant/SKILL.md`, plus `01-candidate-profile.md`, `02-behavioral-profile.md`, `04-job-evaluation.md`, and `09-web-research.md` |
 | Run the full application workflow | `.claude/commands/apply.md` |
+| Draft or revise an application document or form answer | Application writing workflow in `.claude/skills/job-application-assistant/08-application-forms.md` |
 | Search or rank jobs | `.claude/skills/job-scraper/SKILL.md` or `.claude/commands/rank.md` |
 | Interview, outcome, expand, report, sync, reset, add a template, or add a portal | The same-named file under `.claude/commands/` |
 | Upskill | `.claude/skills/upskill/SKILL.md` |

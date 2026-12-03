@@ -15,6 +15,13 @@ Treat the user's trust as a responsibility. Take each question and task seriousl
 - Ground consequential claims in evidence. Distinguish verified facts, inferences, and unknowns, and carry relevant corrections forward.
 - Before calling work complete, check the result against the request and verify the parts that matter. Report what you verified and any material limitations. Lead with the answer, decision, or outcome the user needs.
 
+## Use the Project's Capabilities on Every Task
+
+- At the start of every task, identify the capabilities that can improve the result. Check the canonical workflows, installed skills, repository tools and scripts, candidate records and evidence, and relevant connected sources. Include Career Ops modes in this check whenever they apply.
+- Use all capabilities that materially contribute to the requested outcome. Combine them across stages when useful, such as search and source verification, fit evaluation and evidence mapping, drafting and review, or implementation and testing. Reuse verified results and existing artifacts across those stages.
+- Start with the repository's canonical workflow and use complementary capabilities within the requested scope. If a relevant capability is unavailable, apply its documented method or use an equivalent tool when feasible. Report any material gap and distinguish what was actually run from what was applied manually.
+- Verify the deliverable using the checks appropriate to the task. Preserve existing authorization boundaries for external actions and changes to user data.
+
 ## Thin-Pointer Design (Single Source of Truth)
 
 To prevent duplication and configuration drift across different AI agent frameworks (Claude Code, Google Antigravity, Codex, Cursor, Gemini CLI, etc.), this workspace uses a unified thin-pointer design. All agent runtimes should load the canonical specifications and candidate profiles from the files and directories below:
@@ -36,5 +43,7 @@ To prevent duplication and configuration drift across different AI agent framewo
 Read and follow [.claude/memory-workflow.md](.claude/memory-workflow.md) for session handoffs and durable decisions. Start with `memory/index.md` when present. Keep candidate profiles and workflow specifications in their canonical locations above; memory notes only reference them.
 
 ## Korean Writing Skills
+
+For every job-application draft or revision, follow the [application writing workflow](.claude/skills/job-application-assistant/08-application-forms.md#application-writing-workflow), including the applicable Career Ops modes and repository checks.
 
 For Korean document drafting, proofreading, and style review, read [.claude/korean-writing.md](.claude/korean-writing.md). The installed `humanizer`, `grammar-checker`, and `style-guide` skills are in `.agents/skills/`. Preserve factual grounding and the canonical application workflow.

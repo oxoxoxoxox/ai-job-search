@@ -10,6 +10,15 @@ This file governs that third artifact. It is not a document you compile; it is t
 
 For an optional free-form Korean self-introduction with no employer-defined questions, use the candidate's [Korean writing guide](../../../My_MD_File/portfolio/자소서_작성_가이드.md#중소기업스타트업-자유양식-자기소개서) when it is present. Keep the employer's actual submission format and limits.
 
+## Application writing workflow
+
+Apply this workflow to CVs, cover letters, and application form answers, including revisions.
+
+1. Reuse the current JD, application fields, and evidence when available. Run the repository's posting guard on external posting text and use the candidate profile, behavioral profile, original CV, portfolio, and project evidence to establish what the candidate actually did.
+2. Use Career Ops [`oferta`](https://github.com/career-ops-hq/career-ops/blob/main/modes/oferta.md) to map required and preferred qualifications to evidence and identify gaps. Use [`cover`](https://github.com/career-ops-hq/career-ops/blob/main/modes/cover.md) for motivation and cover letters, [`apply`](https://github.com/career-ops-hq/career-ops/blob/main/modes/apply.md) for employer-defined questions, and [`text`](https://github.com/career-ops-hq/career-ops/blob/main/modes/text.md) or the CV generation mode for tailored CVs. Use an installed mode when available. Otherwise, read its upstream specification and apply the relevant drafting and review steps to the files in this workspace. Distinguish an executed mode from an applied specification.
+3. Run the repository's applicable writing, factual review, and verification steps. For Korean applications, follow the [Korean writing workflow](../../korean-writing.md). Check JD coverage, personal ownership, figures, dates, duplication across answers, and consistency with the CV and portfolio. For employer-defined fields, preserve question wording and order and measure each final answer against its confirmed limit. For requested PDFs or CV deliverables, use the repository's layout and ATS checks.
+4. Use the other project workflows where they advance the current task, such as search and ranking for an unresolved shortlist, evidence retrieval for a claim, or interview preparation when requested. Keep the scope of collateral files, tracker changes, and external actions within the user's request. Preserve the existing workflow's authorization boundaries. Record which checks were performed and any important gaps in the handoff.
+
 ## When this applies
 
 Trigger it whenever a posting or portal asks for any of:
