@@ -1,0 +1,11 @@
+{
+  "name": "김영진 포트폴리오 만들기",
+  "id": "1574942081260187733",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "main": "code.js",
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  }
+}
