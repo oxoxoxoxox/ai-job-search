@@ -4,7 +4,7 @@ Search scope: entry-level, junior, and internship software roles in South Korea.
 
 ## Installed portal CLIs (primary for `/scrape`)
 
-`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. Shipped country-agnostic CLIs include `linkedin-search` and `freehire-search`; Danish demos and any skill you add with `/add-portal` are included the same way. You do **not** need a matching `site:` line below for those CLIs to run.
+`/scrape` discovers every portal skill under `.agents/skills/*/SKILL.md` and runs its CLI first. None ship with AI Job Search: copy the ones for your market from [community-portals](https://github.com/ai-job-search-dev/community-portals) (e.g. `linkedin-search`, `freehire-search` under `portals/global/`), or build one with `/add-portal`. You do **not** need a matching `site:` line below for those CLIs to run.
 
 The `site:` query templates in this file are the **WebSearch fallback** — for portals without a CLI, company career pages, or when a CLI fails.
 
@@ -33,11 +33,23 @@ For public web searches, open the individual posting and confirm the role, exper
 
 Queries are grouped by priority. Write **each category in every language from your Languages table** (see Language scope above). Combine each query with your location terms (e.g. your city, region, or metro area) where the site supports it.
 
+Each priority has two kinds of block. **Plain terms** blocks are what the portal CLIs consume: one term per line, one CLI call per term, no `OR`, no `site:` prefix, and no location (the CLI's location flag, or the city in `--query` where that portal's SKILL.md says so, carries it). Quote a multi-word phrase only if the portal's `Query syntax:` line says quoting is honoured. **WebSearch-only** blocks are Google syntax (`site:`, quotes, `OR`) for the fallback path and are never passed to a CLI.
+
 **Organize by function, not job title.** The same underlying work carries different titles across companies and markets (a "Data Scientist" role at one employer may be posted as "Insights Analyst" or "Data Consultant" at another). Name each priority category after the function it covers, and list several plausible job titles as query variants within that category rather than betting an entire priority tier on one exact title string.
 
 ### Priority 1: Junior backend and server development
 
 Look for backend and server development roles open to junior candidates and new graduates.
+
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_PRIMARY_JOB_TITLE_1]
+[YOUR_PRIMARY_JOB_TITLE_2]
+[YOUR_KEY_SKILL]
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:jumpit.saramin.co.kr/position/ (백엔드 OR 서버개발) (신입 OR 주니어 OR 경력무관)
@@ -52,6 +64,15 @@ site:linkedin.com/jobs "backend engineer" (junior OR "new grad" OR intern) ("Sou
 
 Look for Java, Spring, and Spring Boot roles that accept early-career candidates.
 
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_DOMAIN_KEYWORD_1]
+[YOUR_DOMAIN_KEYWORD_2]
+```
+
+#### WebSearch-only (`site:` fallback)
+
 ```
 site:saramin.co.kr/zf_user/jobs (Java OR Spring) (백엔드 OR 서버) (신입 OR 경력무관)
 site:jobkorea.co.kr/Recruit/GI_Read (Java OR Spring) (백엔드 OR 서버) (신입 OR 경력무관)
@@ -61,6 +82,15 @@ site:job.incruit.com (Java OR Spring) (백엔드 OR 서버개발) (신입 OR 경
 ### Priority 3: Backend internships and graduate hiring
 
 Look for development internships, conversion-track internships, and graduate hiring with a software or backend role.
+
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_ADJACENT_TITLE_1]
+[YOUR_ADJACENT_TITLE_2]
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:linkareer.com/activity/ (백엔드 OR 서버개발 OR 소프트웨어) (인턴 OR 채용연계형 OR 신입)
@@ -72,6 +102,15 @@ site:linkedin.com/jobs "software engineer intern" (backend OR server) ("South Ko
 ### Priority 4: Adjacent software development
 
 Use for a broader search. Keep roles where the posting describes backend responsibilities such as API or database work.
+
+#### Plain terms (portal CLIs)
+
+```
+[YOUR_KEY_SKILL] developer
+technical consultant
+```
+
+#### WebSearch-only (`site:` fallback)
 
 ```
 site:wanted.co.kr/wd/ (웹개발 OR 풀스택) (Java OR Spring) (신입 OR 주니어)
@@ -88,7 +127,7 @@ Your working languages and levels are in CLAUDE.md's Languages table. When filte
 
 ## Date Filter
 
-Only include jobs posted within the last 14 days, or with an application deadline that has not yet passed. If a posting date cannot be determined, include it but flag as "date unknown".
+Only include jobs posted within the last 14 days, matching `/scrape` Step 1b.3: use a supported recency filter or filter the returned publication dates client-side. A future application deadline does not bypass this discovery window; `/rank` handles deadline expiry and urgency separately after discovery. If a posting date cannot be determined, include it but flag as "date unknown".
 
 ## Adapting Queries
 
